@@ -1,0 +1,37 @@
+﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System;
+using System.Collections.Generic;
+
+
+namespace DoAn.LTQL.Data
+{
+	public class SanPham
+	{
+		public int ID { get; set; }
+		public int HangSanXuatID { get; set; }
+		public int LoaiSanPhamID { get; set; }
+		public string TenSanPham { get; set; }
+		public int DonGia { get; set; }
+		public int SoLuong { get; set; }
+		public string? HinhAnh { get; set; }
+		public string? MoTa { get; set; }
+
+		// Mối quan hệ giữa các bảng
+		public virtual LoaiSanPham LoaiSanPham { get; set; } = null!;
+		public virtual HangSanXuat HangSanXuat { get; set; } = null!;
+		public virtual ICollection<HoaDon_ChiTiet> HoaDon_ChiTiet { get; set; } = new List<HoaDon_ChiTiet>();
+	}
+
+	// Class phụ để hiển thị lên bảng cho đẹp
+	public class DanhSachSanPham
+	{
+		public int ID { get; set; }
+		public string TenLoai { get; set; }
+		public string TenHangSanXuat { get; set; }
+		public string TenSanPham { get; set; }
+		public int DonGia { get; set; }
+		public int SoLuong { get; set; }
+		public string? HinhAnh { get; set; }
+		public string? MoTa { get; set; }
+	}
+}
